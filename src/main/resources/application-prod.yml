@@ -1,0 +1,14 @@
+# database init, supports postgres too
+database: postgres
+
+spring:
+  datasource:
+    url: "${POSTGRES_URL:jdbc:postgresql://localhost:5432/petclinic}"
+    username: "${POSTGRES_USER:petclinic}"
+    password: "${POSTGRES_PASS:petclinic}"
+  # SQL is written to be idempotent so this is safe
+  sql:
+    init:
+      mode: always
+  liquibase:
+    contexts: prod
