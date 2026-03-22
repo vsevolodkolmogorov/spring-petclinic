@@ -1,0 +1,50 @@
+spring:
+  profiles:
+    active: dev
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+  thymeleaf:
+    mode: HTML
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  web:
+    resources:
+      cache:
+        cachecontrol:
+          max-age: 12h
+  # Internationalization
+  messages:
+    basename: messages/messages
+
+# Actuator
+management:
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+      percentiles:
+        http.server.requests: 0.95, 0.99
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: never
+  info:
+    env:
+      enabled: true
+
+info:
+  app:
+    name: petclinic
+    version: 1.0.0
+
+# Logging
+logging:
+  level:
+    org:
+      springframework: INFO
+      # web: DEBUG
